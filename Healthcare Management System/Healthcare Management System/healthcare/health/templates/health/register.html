@@ -1,0 +1,55 @@
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'health/style.css' %}">
+</head>
+<body>
+<header class="top-bar">
+    <div class="logo">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.nJiZxpAXv1RqmQVfqn5QBAHaF7?pid=Api&P=0&h=180" alt="Logo">
+        <h2>Healthcare Management System</h2>
+    </div>
+
+    <nav class="menu">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+        <a href="#">Logout</a>
+    </nav>
+</header>
+
+<div class="form-container">
+    <h2 class="tip">Register</h2>
+
+    <!-- 🔑 FIXED FORM -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <button type="submit">Register</button>
+        {% if error %}
+           <p style="color:red">{{ error }}</p>
+        {% endif %}
+    </form>
+
+    <p>Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+{% endblock %}
+</body>
+</html>
